@@ -1,0 +1,45 @@
+ALGORITHM SentenceAnalysis
+
+VAR
+    ch : CHAR;
+    length : INTEGER;
+    wordCount : INTEGER;
+    vowelCount : INTEGER;
+
+BEGIN
+    // Initialize counters
+    length := 0;
+    wordCount := 1;  // Start at 1 because first word doesn't have a space before it
+    vowelCount := 0;
+    
+    // Read characters until we encounter a point
+    Read(ch);
+    
+    WHILE (ch != '.') DO
+        // Increment length counter
+        length := length + 1;
+        
+        // Check if character is a space (indicates new word)
+        IF (ch = ' ') THEN
+            wordCount := wordCount + 1;
+        END_IF
+        
+        // Check if character is a vowel (a, e, i, o, u, A, E, I, O, U)
+        IF (ch = 'a' OR ch = 'e' OR ch = 'i' OR ch = 'o' OR ch = 'u' OR 
+            ch = 'A' OR ch = 'E' OR ch = 'I' OR ch = 'O' OR ch = 'U') THEN
+            vowelCount := vowelCount + 1;
+        END_IF
+        
+        // Read next character
+        Read(ch);
+    END_WHILE
+    
+    // Increment length to include the point
+    length := length + 1;
+    
+    // Display results
+    Write("Length of sentence: ", length);
+    Write("Number of words: ", wordCount);
+    Write("Number of vowels: ", vowelCount);
+    
+END
